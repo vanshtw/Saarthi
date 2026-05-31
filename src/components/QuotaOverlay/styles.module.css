@@ -194,6 +194,29 @@
   background: color-mix(in srgb, var(--card-accent) 8%, transparent);
 }
 
+/* Same shape as .limitBtn but accent-colored — preserves the
+   "this is the important number" treatment that the static
+   `used` value used to have. */
+.usedBtn {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--card-accent);
+  letter-spacing: var(--tracking-tight);
+  background: transparent;
+  border: 1px dashed transparent;
+  padding: 0 4px;
+  margin: 0;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.usedBtn:hover {
+  border-color: color-mix(in srgb, var(--card-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--card-accent) 8%, transparent);
+}
+
 .editWrap {
   display: inline-flex;
   align-items: baseline;

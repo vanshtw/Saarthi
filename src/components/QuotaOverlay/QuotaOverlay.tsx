@@ -133,7 +133,11 @@ function QuotaCard({
       </header>
 
       <div className={styles.numbers}>
-        <Stat label="used" value={`$${used.toFixed(2)}`} accent />
+        <Stat
+          label="used"
+          accent
+          value={<EditableUsed agent={spec.agent} value={used} />}
+        />
         <Stat
           label={periodLabel.toLowerCase()}
           value={
@@ -273,6 +277,83 @@ function EditableLimit({
       title={value > 0 ? "Click to edit limit" : "Click to set your plan cap"}
     >
       {value > 0 ? `$${value.toFixed(2)}` : "set"}
+    </button>
+  );
+}
+
+/**
+ * `used` is normally accumulated automatically as Saarthi parses each
+ * agent's stdout for cost blocks. This editor lets the user overwrite
+ * the running total — useful for syncing with a vendor dashboard
+ * value at install time, or correcting drift later. From the moment
+ * the user commits a new value, parsed cost blocks continue adding
+ * on top.
+ */
+function EditableUsed({
+  agent,
+  value,
+}: {
+  agent: import("@/lib/agents").AgentId;
+  value: number;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(value.toFixed(2));
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setDraft(value.toFixed(2));
+  }, [value]);
+
+  useEffect(() => {
+    if (editing) {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    }
+  }, [editing]);
+
+  const commit = () => {
+    const parsed = parseFloat(draft);
+    if (Number.isFinite(parsed) && parsed >= 0) {
+      quota.setUsed(agent, parsed);
+    } else {
+      setDraft(value.toFixed(2));
+    }
+    setEditing(false);
+  };
+
+  if (editing) {
+    return (
+      <span className={styles.editWrap}>
+        <span className={styles.editDollar}>$</span>
+        <input
+          ref={inputRef}
+          className={styles.editInput}
+          inputMode="decimal"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={commit}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              commit();
+            } else if (e.key === "Escape") {
+              setDraft(value.toFixed(2));
+              setEditing(false);
+            }
+          }}
+        />
+      </span>
+    );
+  }
+
+  return (
+    <button
+      className={styles.usedBtn}
+      onClick={() => setEditing(true)}
+      type="button"
+      title="Click to sync used $ with your vendor dashboard"
+    >
+      ${value.toFixed(2)}
     </button>
   );
 }
