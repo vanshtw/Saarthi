@@ -1,0 +1,69 @@
+# Default: treat as text, normalize line endings to LF in the repo.
+# Working-tree checkout uses native EOL per `core.autocrlf`.
+* text=auto eol=lf
+
+# Source — explicit LF (avoids surprises if someone disables autocrlf)
+*.ts        text eol=lf
+*.tsx       text eol=lf
+*.js        text eol=lf
+*.jsx       text eol=lf
+*.mjs       text eol=lf
+*.cjs       text eol=lf
+*.json      text eol=lf
+*.jsonc     text eol=lf
+*.html      text eol=lf
+*.css       text eol=lf
+*.scss      text eol=lf
+*.md        text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.toml      text eol=lf
+*.rs        text eol=lf
+*.lock      text eol=lf
+*.sh        text eol=lf
+.gitignore  text eol=lf
+.gitattributes text eol=lf
+
+# Windows-native scripts — keep CRLF so they run cleanly when checked
+# out on Windows. cmd.exe and PowerShell.exe are happy with either,
+# but tooling that writes them (e.g., signing pipelines) defaults to
+# CRLF, and CRLF survives copy-paste through Windows consoles better.
+*.ps1       text eol=crlf
+*.psm1      text eol=crlf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# Binary assets — never normalize or diff as text
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.webp      binary
+*.ico       binary
+*.icns      binary
+*.bmp       binary
+*.tiff      binary
+*.tif       binary
+*.svg       text eol=lf
+*.pdf       binary
+*.zip       binary
+*.gz        binary
+*.tar       binary
+*.7z        binary
+*.exe       binary
+*.dll       binary
+*.so        binary
+*.dylib     binary
+*.woff      binary
+*.woff2     binary
+*.ttf       binary
+*.otf       binary
+*.eot       binary
+*.mp3       binary
+*.mp4       binary
+*.webm      binary
+
+# Generated / lock files: treat as text but mark as generated so they
+# collapse by default in GitHub's diff view.
+package-lock.json    linguist-generated=true
+src-tauri/Cargo.lock linguist-generated=true
