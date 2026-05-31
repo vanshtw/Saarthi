@@ -1,0 +1,186 @@
+/* ============================================================
+   SAARTHI DESIGN TOKENS
+   ------------------------------------------------------------
+   Palette pulled from Krishna's iconography. Motion language
+   inherited from the cinematic welcome scene.
+   ============================================================ */
+
+:root {
+  /* ── Core palette ──────────────────────────────────────── */
+  --saffron: #ff6b1a;
+  --saffron-soft: #ff8d4d;
+  --saffron-deep: #d04f08;
+
+  --mor-pankh: #3a2c8c;       /* Krishna's peacock-feather indigo */
+  --mor-pankh-deep: #251a5e;
+  --mor-pankh-soft: #5849b4;
+
+  --yashoda-gold: #f4c430;    /* Mother's gold; the crown halo */
+  --yashoda-gold-soft: #ffd966;
+
+  --peacock-emerald: #0f8b5c;
+  --peacock-emerald-soft: #2dba85;
+
+  --yamuna-teal: #0f8b8d;     /* The river */
+
+  --kurukshetra: #1a1825;     /* Dawn of battle — base dark */
+  --kurukshetra-deep: #0d0c15;
+  --kurukshetra-soft: #2a2638;
+
+  --conch: #f7f4ec;           /* Conch shell ivory */
+  --conch-dim: #c9c4b5;
+
+  --crimson-warn: #e0413d;
+  --amber-attention: #ffb547;
+
+  /* ── Semantic mapping (dark theme default) ─────────────── */
+  --bg-base: var(--kurukshetra);
+  --bg-deep: var(--kurukshetra-deep);
+  --bg-elev-1: var(--kurukshetra-soft);
+  --bg-elev-2: #353049;
+
+  --fg-primary: var(--conch);
+  --fg-secondary: rgba(247, 244, 236, 0.72);
+  --fg-tertiary: rgba(247, 244, 236, 0.45);
+  --fg-disabled: rgba(247, 244, 236, 0.28);
+
+  --accent: var(--saffron);
+  --accent-hover: var(--saffron-soft);
+  --accent-active: var(--saffron-deep);
+
+  --halo: var(--yashoda-gold);
+  --success: var(--peacock-emerald);
+  --info: var(--yamuna-teal);
+  --warning: var(--amber-attention);
+  --danger: var(--crimson-warn);
+
+  --border-subtle: rgba(247, 244, 236, 0.08);
+  --border-default: rgba(247, 244, 236, 0.14);
+  --border-strong: rgba(247, 244, 236, 0.28);
+
+  /* ── Glassmorphism ─────────────────────────────────────── */
+  --glass-bg: rgba(26, 24, 37, 0.55);
+  --glass-bg-strong: rgba(26, 24, 37, 0.78);
+  --glass-border: rgba(247, 244, 236, 0.10);
+  --glass-blur: blur(20px) saturate(140%);
+
+  /* ── Gradients ─────────────────────────────────────────── */
+  --gradient-dawn: radial-gradient(
+    ellipse at 50% 90%,
+    var(--mor-pankh) 0%,
+    var(--mor-pankh-deep) 40%,
+    var(--kurukshetra) 80%
+  );
+  --gradient-saffron-gold: linear-gradient(
+    135deg,
+    var(--saffron) 0%,
+    var(--yashoda-gold) 100%
+  );
+  --gradient-mor-pankh: linear-gradient(
+    180deg,
+    var(--mor-pankh-soft) 0%,
+    var(--mor-pankh) 50%,
+    var(--mor-pankh-deep) 100%
+  );
+
+  /* ── Type ──────────────────────────────────────────────── */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas,
+    "SF Mono", Menlo, monospace;
+  --font-display: "Inter", -apple-system, sans-serif;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
+  --fs-3xl: 40px;
+  --fs-display: 64px;
+  --fs-hero: 96px;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.12em;
+  --tracking-widest: 0.32em;
+
+  --leading-tight: 1.1;
+  --leading-normal: 1.4;
+  --leading-relaxed: 1.65;
+
+  /* ── Spacing (8pt rhythm) ─────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ── Radii ─────────────────────────────────────────────── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-pill: 9999px;
+
+  /* ── Elevation ─────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-hero: 0 32px 80px rgba(0, 0, 0, 0.65);
+  --glow-saffron: 0 0 24px rgba(255, 107, 26, 0.45);
+  --glow-gold: 0 0 32px rgba(244, 196, 48, 0.55);
+
+  /* ── Motion ────────────────────────────────────────────── */
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-arrival: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+  --duration-cinematic: 4000ms;
+
+  /* ── Layout ────────────────────────────────────────────── */
+  --titlebar-h: 36px;
+  --tabbar-h: 36px;
+  --statusbar-h: 22px;
+  --sidebar-w: 240px;
+  --sidekick-w: 280px;
+
+  /* ── Z-index ───────────────────────────────────────────── */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-overlay: 100;
+  --z-modal: 1000;
+  --z-cinematic: 9999;
+}
+
+/* Light theme override (toggleable later) */
+[data-theme="light"] {
+  --bg-base: var(--conch);
+  --bg-deep: #ebe6d7;
+  --bg-elev-1: #ffffff;
+  --bg-elev-2: #f4efe1;
+  --fg-primary: var(--kurukshetra);
+  --fg-secondary: rgba(26, 24, 37, 0.72);
+  --fg-tertiary: rgba(26, 24, 37, 0.5);
+  --accent: var(--saffron-deep);
+  --border-subtle: rgba(26, 24, 37, 0.08);
+  --border-default: rgba(26, 24, 37, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(26, 24, 37, 0.08);
+}

@@ -1,0 +1,101 @@
+.picker {
+  position: absolute;
+  left: calc(100% + 8px);
+  bottom: 8px;
+  z-index: var(--z-overlay);
+
+  width: 260px;
+  max-height: 560px;
+  overflow-y: auto;
+
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-2);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionLabel {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-widest);
+  text-transform: lowercase;
+  padding: var(--space-2) var(--space-3) var(--space-1);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: var(--space-1) 0;
+}
+
+.item {
+  --profile-accent: var(--saffron);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  width: 100%;
+  color: var(--fg-secondary);
+  border: 1px solid transparent;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.item:hover {
+  background: color-mix(in srgb, var(--profile-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--profile-accent) 32%, transparent);
+  color: var(--fg-primary);
+}
+
+.itemGlyph {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--profile-accent) 14%, transparent);
+  color: var(--profile-accent);
+  flex-shrink: 0;
+}
+
+.itemBody {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.itemLabel {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--fg-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.itemDesc {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,315 @@
+.rail {
+  display: flex;
+  flex-direction: column;
+  width: 84px;
+  flex-shrink: 0;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-2) 0;
+  gap: var(--space-1);
+  align-items: center;
+  position: relative;
+}
+
+.brandSlot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-1) 0;
+}
+.brandMark {
+  width: 28px;
+  height: auto;
+  color: var(--saffron);
+}
+
+.launcherBtn {
+  width: 68px;
+  margin: var(--space-1) 0 var(--space-1);
+  padding: var(--space-2) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--saffron) 22%, transparent),
+    color-mix(in srgb, var(--saffron) 8%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--saffron) 50%, transparent);
+  color: var(--saffron);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--saffron) 22%, transparent);
+}
+
+.launcherBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in srgb, var(--saffron) 30%, transparent),
+    transparent 70%
+  );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.launcherBtn:hover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--saffron) 35%, transparent),
+    color-mix(in srgb, var(--saffron) 14%, transparent)
+  );
+  border-color: var(--saffron);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--saffron) 50%, transparent);
+  transform: translateY(-1px);
+}
+
+.launcherGlyph {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.launcherLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+.divider {
+  width: 32px;
+  height: 1px;
+  background: var(--border-subtle);
+  margin: var(--space-2) 0;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+  padding: 0 var(--space-1);
+}
+.tabs::-webkit-scrollbar { width: 0; }
+
+.tab {
+  --tab-accent: var(--saffron);
+
+  position: relative;
+  width: 68px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: var(--radius-md);
+  background: rgba(247, 244, 236, 0.025);
+  border: 1px solid transparent;
+  color: var(--fg-tertiary);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+  flex-shrink: 0;
+}
+
+.tab:hover {
+  background: rgba(255, 107, 26, 0.08);
+  color: var(--fg-primary);
+  border-color: color-mix(in srgb, var(--tab-accent) 30%, transparent);
+}
+
+.tabActive {
+  background: color-mix(in srgb, var(--tab-accent) 14%, transparent);
+  color: var(--tab-accent);
+  border-color: color-mix(in srgb, var(--tab-accent) 50%, transparent);
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--tab-accent) 24%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--tab-accent) 30%, transparent);
+}
+
+.tabActive::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--tab-accent);
+  border-radius: var(--radius-pill);
+}
+
+.tabUnread:not(.tabActive) {
+  border-color: color-mix(in srgb, var(--saffron) 60%, transparent);
+  animation: pulseRing 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--saffron) 36%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--saffron) 0%, transparent);
+  }
+}
+
+.tabGlyph {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tabLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: lowercase;
+  opacity: 0.85;
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabRenameInput {
+  width: 60px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  padding: 1px 4px;
+  background: var(--bg-base);
+  border: 1px solid var(--tab-accent);
+  border-radius: 3px;
+  color: var(--fg-primary);
+  outline: none;
+}
+
+.tabBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--saffron);
+  color: var(--conch);
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--saffron) 70%, transparent);
+}
+
+.worktreeMark {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  font-size: 12px;
+  line-height: 1;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.tabBroadcast {
+  outline: 2px dashed color-mix(in srgb, var(--yamuna-teal) 60%, transparent);
+  outline-offset: -2px;
+}
+
+.tabBroadcast.tabActive {
+  outline-style: solid;
+}
+
+.broadcastDot {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--yamuna-teal);
+  box-shadow: 0 0 6px var(--yamuna-teal);
+}
+
+.tabSecondary:not(.tabActive) {
+  background: color-mix(in srgb, var(--yamuna-teal) 10%, transparent);
+  color: var(--yamuna-teal);
+  border-color: color-mix(in srgb, var(--yamuna-teal) 40%, transparent);
+}
+
+.tabSecondary.tabActive {
+  border-color: color-mix(in srgb, var(--yamuna-teal) 60%, transparent);
+}
+
+.splitMark {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 10px;
+  color: var(--yamuna-teal);
+  opacity: 0.85;
+  text-shadow: 0 0 4px var(--yamuna-teal);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.tabClose {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-default);
+  color: var(--fg-tertiary);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+.tab:hover .tabClose {
+  opacity: 1;
+}
+.tabClose:hover {
+  background: var(--danger);
+  color: var(--conch);
+  border-color: var(--danger);
+}
+
+.newWrap {
+  position: relative;
+  margin-bottom: var(--space-2);
+}
+
+.newBtn {
+  width: 68px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--fg-tertiary);
+  font-size: 18px;
+  font-weight: 300;
+  background: transparent;
+  border: 1px dashed var(--border-default);
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+.newBtn:hover {
+  background: color-mix(in srgb, var(--saffron) 12%, transparent);
+  color: var(--saffron);
+  border-color: var(--saffron);
+  border-style: solid;
+}

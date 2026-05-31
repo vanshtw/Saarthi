@@ -1,0 +1,342 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Warm dawn — saffron/amber bottom, deep-bronze top.
+     Matches the welcome painting's sunrise palette. */
+  background: #1a0f0a;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 70% 100%,
+      rgba(255, 141, 61, 0.28) 0%,
+      rgba(255, 141, 61, 0) 60%
+    ),
+    radial-gradient(
+      ellipse 90% 75% at 30% 110%,
+      rgba(244, 196, 48, 0.22) 0%,
+      rgba(244, 196, 48, 0) 55%
+    ),
+    radial-gradient(
+      ellipse 110% 85% at 50% 100%,
+      #5a2a1a 0%,
+      #2c1410 45%,
+      #140a08 100%
+    );
+}
+
+.sunGlow {
+  position: absolute;
+  left: 75%;
+  bottom: 35%;
+  transform: translate(-50%, 50%);
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 196, 48, 0.35) 0%,
+    rgba(255, 141, 61, 0.18) 35%,
+    rgba(200, 37, 45, 0.05) 60%,
+    rgba(255, 107, 26, 0) 80%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-10) var(--space-12);
+  gap: var(--space-10);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: var(--space-6);
+  }
+}
+
+.sceneCol {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chariot {
+  width: 100%;
+  max-width: 720px;
+  color: var(--saffron);
+  filter: drop-shadow(0 16px 40px rgba(255, 107, 26, 0.18));
+}
+
+/* The painting — Krishna at the dev's desk. Lives in the left
+   scene column. Slightly bigger now (max 860px) with the layout
+   gap tightened to give it room to breathe. */
+.heroImg {
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-2xl);
+  border: 1px solid color-mix(in srgb, var(--yashoda-gold) 35%, transparent);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 107, 26, 0.22),
+    inset 0 0 0 1px rgba(244, 196, 48, 0.15);
+  user-select: none;
+}
+
+.cardCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-8);
+  background: linear-gradient(
+    160deg,
+    rgba(26, 15, 10, 0.78),
+    rgba(20, 10, 8, 0.88)
+  );
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid color-mix(in srgb, var(--yashoda-gold) 30%, transparent);
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 30px rgba(244, 196, 48, 0.12),
+    inset 0 0 0 1px rgba(244, 196, 48, 0.08);
+  max-width: 480px;
+}
+
+.wordmarkRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  color: var(--saffron);
+}
+
+.version {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-wide);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--border-default),
+    transparent
+  );
+}
+
+.greetRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.greeting {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  color: var(--fg-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* First-launch name prompt. Replaces the greeting row until the
+   user commits their name. */
+.nameForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.nameLabel {
+  font-size: var(--fs-sm);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-wide);
+  text-transform: lowercase;
+}
+
+.nameRow {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.nameInput {
+  flex: 1;
+  background: rgba(247, 244, 236, 0.04);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  letter-spacing: var(--tracking-tight);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-out-quart);
+}
+
+.nameInput:focus {
+  border-color: var(--saffron);
+  box-shadow: 0 0 0 2px rgba(255, 107, 26, 0.18);
+}
+
+.nameSubmit {
+  padding: var(--space-2) var(--space-4);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 26, 0.18) 0%,
+    rgba(244, 196, 48, 0.12) 100%
+  );
+  border: 1px solid var(--saffron);
+  border-radius: var(--radius-md);
+  color: var(--saffron);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.nameSubmit:hover:not(:disabled) {
+  color: var(--conch);
+  box-shadow: var(--glow-saffron);
+}
+
+.nameSubmit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.facts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-base);
+  color: var(--fg-secondary);
+  letter-spacing: var(--tracking-normal);
+}
+
+.bullet {
+  color: var(--saffron);
+  font-weight: 600;
+  width: 14px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.keys {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+.key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(247, 244, 236, 0.04);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--fg-secondary);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+  min-width: 72px;
+}
+
+.key:hover {
+  background: rgba(255, 107, 26, 0.08);
+  border-color: var(--saffron);
+  color: var(--fg-primary);
+  transform: translateY(-1px);
+}
+
+.keyPrimary {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 26, 0.18) 0%,
+    rgba(244, 196, 48, 0.12) 100%
+  );
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+.keyPrimary:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 26, 0.28) 0%,
+    rgba(244, 196, 48, 0.20) 100%
+  );
+  color: var(--conch);
+  box-shadow: var(--glow-saffron);
+}
+
+.keyLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.keyHint {
+  font-size: var(--fs-xs);
+  opacity: 0.7;
+  letter-spacing: var(--tracking-wide);
+}
+
+.tagline {
+  font-size: var(--fs-sm);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-widest);
+  text-transform: lowercase;
+  text-align: center;
+  margin-top: var(--space-2);
+}

@@ -1,0 +1,198 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chromeBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-secondary);
+  font-size: 14px;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.chromeBtn:hover {
+  background: rgba(247, 244, 236, 0.06);
+  color: var(--fg-primary);
+}
+
+.urlBar {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--fg-primary);
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  height: 28px;
+  letter-spacing: var(--tracking-tight);
+}
+
+.urlBar:focus {
+  outline: none;
+  border-color: var(--yamuna-teal);
+  box-shadow: 0 0 0 1px var(--yamuna-teal);
+}
+
+.chromeBtnPrimary {
+  height: 28px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--yamuna-teal) 0%, var(--peacock-emerald) 100%);
+  color: var(--conch);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: lowercase;
+}
+
+.chromeBtnPrimary:hover {
+  filter: brightness(1.12);
+}
+
+.picks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.picksLabel {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-wide);
+  margin-right: var(--space-1);
+  flex-shrink: 0;
+}
+
+.pickBtn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(247, 244, 236, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-tertiary);
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.pickBtn:hover {
+  background: color-mix(in srgb, var(--yamuna-teal) 18%, transparent);
+  border-color: var(--yamuna-teal);
+  color: var(--fg-primary);
+}
+
+.pickBtnActive {
+  background: color-mix(in srgb, var(--yamuna-teal) 24%, transparent);
+  border-color: var(--yamuna-teal);
+  color: var(--yamuna-teal);
+}
+
+.frameWrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-elev-1);
+}
+
+.loadingBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(247, 244, 236, 0.04);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.loadingFill {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--yamuna-teal),
+    transparent
+  );
+  animation: slide 1.4s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+.frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+  display: block;
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px var(--space-3);
+  background: var(--bg-deep);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-wide);
+}
+
+.dotReady, .dotLoading {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.dotReady { background: var(--peacock-emerald); box-shadow: 0 0 6px var(--peacock-emerald); }
+.dotLoading {
+  background: var(--yashoda-gold);
+  box-shadow: 0 0 6px var(--yashoda-gold);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.statusUrl {
+  font-family: var(--font-mono);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+
+.statusHint {
+  font-style: italic;
+  opacity: 0.7;
+  flex-shrink: 0;
+}

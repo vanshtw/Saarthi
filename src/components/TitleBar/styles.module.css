@@ -1,0 +1,84 @@
+.bar {
+  display: flex;
+  align-items: center;
+  height: var(--titlebar-h);
+  padding: 0 var(--space-1) 0 var(--space-3);
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--fs-sm);
+  color: var(--fg-secondary);
+  position: relative;
+  z-index: var(--z-elevated);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--saffron);
+  transition: background var(--duration-fast) var(--ease-out-quart);
+}
+.brand:hover {
+  background: rgba(255, 107, 26, 0.08);
+}
+
+.brandMark {
+  width: 22px;
+  height: auto;
+  color: var(--saffron);
+}
+
+.brandText {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  color: var(--fg-primary);
+}
+
+.center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  padding: 0 var(--space-4);
+}
+
+.centerLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.controls {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+}
+
+.ctlBtn {
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-secondary);
+  transition: background var(--duration-fast) var(--ease-out-quart);
+}
+
+.ctlBtn:hover {
+  background: rgba(247, 244, 236, 0.08);
+  color: var(--fg-primary);
+}
+
+.ctlClose:hover {
+  background: var(--danger);
+  color: var(--conch);
+}

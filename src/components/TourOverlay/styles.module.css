@@ -1,0 +1,198 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 12, 21, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  overflow: hidden;
+}
+
+/* Soft radial wash so the card pops off the backdrop without a hard edge. */
+.shimmer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      color-mix(in srgb, var(--saffron) 12%, transparent),
+      transparent 60%
+    );
+  pointer-events: none;
+}
+
+.card {
+  --tour-accent: var(--saffron);
+
+  position: relative;
+  width: min(560px, 92vw);
+  padding: var(--space-8) var(--space-8) var(--space-6);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-hero);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  text-align: center;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tour-accent),
+    transparent
+  );
+  opacity: 0.7;
+}
+
+.glyph {
+  font-size: 48px;
+  color: var(--tour-accent);
+  margin-bottom: var(--space-3);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--tour-accent) 40%, transparent));
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--fg-primary);
+  margin: 0 0 var(--space-3);
+  letter-spacing: var(--tracking-tight);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.bodyLine {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--fg-secondary);
+  line-height: 1.55;
+  letter-spacing: var(--tracking-tight);
+}
+
+.shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px;
+  margin: 0 auto var(--space-5);
+  background: color-mix(in srgb, var(--tour-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tour-accent) 40%, transparent);
+  border-radius: var(--radius-pill);
+}
+
+.shortcutLabel {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  text-transform: lowercase;
+  letter-spacing: var(--tracking-widest);
+}
+
+.shortcutValue {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--tour-accent);
+  letter-spacing: var(--tracking-wide);
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: var(--space-3) 0 var(--space-5);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bg-elev-2);
+  transition: all var(--duration-base) var(--ease-out-quart);
+}
+
+.dotDone {
+  background: color-mix(in srgb, var(--tour-accent) 50%, transparent);
+}
+
+.dotActive {
+  width: 24px;
+  border-radius: 3px;
+  background: var(--tour-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--tour-accent) 60%, transparent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.skipBtn {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  background: transparent;
+  border: none;
+  letter-spacing: var(--tracking-wide);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+.skipBtn:hover {
+  color: var(--fg-secondary);
+  background: rgba(247, 244, 236, 0.04);
+}
+
+.navBtn {
+  padding: 6px 16px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  color: var(--fg-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+.navBtn:hover:not(:disabled) {
+  background: rgba(247, 244, 236, 0.06);
+  color: var(--fg-primary);
+}
+.navBtnDisabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.navBtnPrimary {
+  background: var(--tour-accent);
+  color: var(--conch);
+  border-color: var(--tour-accent);
+}
+.navBtnPrimary:hover {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tour-accent) 50%, transparent);
+}
+
+.flex { flex: 1; }
+
+.stepCounter {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-wide);
+}

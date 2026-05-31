@@ -1,0 +1,16 @@
+# Optional: redirect cargo's target/ outside cloud-synced folders.
+#
+# If your checkout lives inside OneDrive / Dropbox / iCloud, the sync
+# engine can virtualize files and deny write/exec partway through a
+# build, breaking proc-macro build scripts (autocfg, serde, etc.).
+# Pointing target/ at a plain local path sidesteps that entire class of
+# issue and makes builds ~2x faster (no thousands of intermediate
+# artifacts being uploaded).
+#
+# By default we use the in-repo `target/` directory, which is
+# .gitignored. To redirect, set the CARGO_BUILD_TARGET_DIR environment
+# variable (cargo's standard mechanism) or uncomment + customize the
+# line below.
+#
+# [build]
+# target-dir = "../../.saarthi-target"

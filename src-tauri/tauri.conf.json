@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Saarthi",
+  "version": "0.1.0",
+  "identifier": "com.saarthi.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Saarthi",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 880,
+        "minHeight": 540,
+        "decorations": false,
+        "transparent": false,
+        "shadow": true,
+        "center": true,
+        "fullscreen": false,
+        "resizable": true,
+        "visible": false,
+        "backgroundColor": "#0d0c15"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data: asset: http://asset.localhost blob:; media-src 'self' data: asset: http://asset.localhost blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost ws: wss: http://localhost:* https://localhost:*; script-src 'self'; frame-src 'self' http: https:; object-src 'none'; base-uri 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

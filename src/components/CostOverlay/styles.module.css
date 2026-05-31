@@ -1,0 +1,406 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10vh;
+  background: rgba(13, 12, 21, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal {
+  width: min(680px, 92vw);
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-hero);
+  backdrop-filter: blur(28px) saturate(160%);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--fg-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.subtitle {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  margin-top: 2px;
+  letter-spacing: var(--tracking-wide);
+}
+
+.closeBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-tertiary);
+}
+.closeBtn:hover {
+  background: rgba(247, 244, 236, 0.08);
+  color: var(--fg-primary);
+}
+
+/* ── Totals strip ── */
+.totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+}
+
+.totalCell {
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-base);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.totalLabel {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-widest);
+  text-transform: lowercase;
+}
+
+.totalValue {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--saffron);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ── Sparkline ── */
+.spark {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(247, 244, 236, 0.015);
+}
+
+.sparkLabel {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-widest);
+  text-transform: lowercase;
+  margin-bottom: var(--space-2);
+}
+
+.sparkBars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 48px;
+}
+
+.sparkCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sparkBar {
+  width: 100%;
+  max-width: 32px;
+  background: linear-gradient(to top, var(--saffron-deep), var(--saffron));
+  border-radius: 2px;
+  transition: all var(--duration-base) var(--ease-out-quart);
+}
+
+.sparkBarToday {
+  background: linear-gradient(to top, var(--saffron), var(--yashoda-gold));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--yashoda-gold) 40%, transparent);
+}
+
+.sparkDay {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ── Table ── */
+.tableHead {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1.4fr;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: rgba(247, 244, 236, 0.02);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-widest);
+  text-transform: lowercase;
+}
+
+.tableBody {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.tableRow {
+  --row-accent: var(--saffron);
+
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1.4fr;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tableRow:hover {
+  background: rgba(247, 244, 236, 0.02);
+}
+
+.rowIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.rowGlyph {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--row-accent) 14%, transparent);
+  color: var(--row-accent);
+  flex-shrink: 0;
+}
+
+.rowText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.rowName {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--fg-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.rowSub {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+}
+
+.rowValue {
+  font-family: var(--font-mono);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--fg-secondary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.rowCostCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.rowBarTrack {
+  height: 4px;
+  background: var(--bg-elev-2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rowBarFill {
+  height: 100%;
+  background: var(--row-accent);
+  border-radius: 2px;
+  transition: width var(--duration-base) var(--ease-out-quart);
+}
+
+/* ── Foot ── */
+.foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-wide);
+}
+
+.foot kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  background: rgba(247, 244, 236, 0.06);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+}
+
+.flex { flex: 1; }
+.muted { color: var(--fg-tertiary); font-style: italic; }
+
+/* ── Section (per-agent + top-tools) ── */
+.section {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(247, 244, 236, 0.012);
+}
+
+.sectionLabel {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--tracking-widest);
+  text-transform: lowercase;
+  margin-bottom: var(--space-2);
+}
+
+.agentBars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.agentRow {
+  --row-accent: var(--saffron);
+  display: grid;
+  grid-template-columns: 28px 1fr auto auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "glyph label tokens cost"
+    "glyph bar bar bar";
+  align-items: center;
+  gap: 4px var(--space-2);
+}
+
+.agentGlyph {
+  grid-area: glyph;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--row-accent) 16%, transparent);
+  color: var(--row-accent);
+}
+
+.agentLabel {
+  grid-area: label;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--fg-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.agentCount {
+  color: var(--fg-tertiary);
+  font-weight: 400;
+  margin-left: var(--space-1);
+}
+
+.agentTokens {
+  grid-area: tokens;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+}
+
+.agentCost {
+  grid-area: cost;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--row-accent);
+  min-width: 56px;
+  text-align: right;
+}
+
+.agentBarTrack {
+  grid-area: bar;
+  height: 4px;
+  background: var(--bg-elev-2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.agentBarFill {
+  height: 100%;
+  background: var(--row-accent);
+  border-radius: 2px;
+  transition: width var(--duration-base) var(--ease-out-quart);
+}
+
+/* ── Top tools list ── */
+.toolGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toolRow {
+  display: grid;
+  grid-template-columns: 140px 1fr 48px;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toolName {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--fg-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolBarTrack {
+  height: 6px;
+  background: var(--bg-elev-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.toolBarFill {
+  height: 100%;
+  background: linear-gradient(to right, var(--yamuna-teal), var(--peacock-emerald));
+  border-radius: 3px;
+  transition: width var(--duration-base) var(--ease-out-quart);
+}
+
+.toolCount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--peacock-emerald);
+  font-weight: 600;
+  text-align: right;
+}

@@ -1,0 +1,39 @@
+[package]
+name = "saarthi"
+version = "0.1.0"
+description = "Saarthi — steer every agent. AI command bridge for Windows."
+authors = ["Vansh Gupta <vanshg@gmail.com>"]
+license = "Apache-2.0"
+repository = "https://github.com/vanshtw/saarthi"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "saarthi_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-store = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+portable-pty = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-util", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+parking_lot = "0.12"
+anyhow = "1"
+base64 = "0.22"
+
+[profile.dev]
+incremental = true
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
