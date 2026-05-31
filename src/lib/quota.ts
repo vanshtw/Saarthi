@@ -24,6 +24,9 @@ export interface AgentQuotaSpec {
   iconGlyph: string;
   accent: string;
   period: Period;
+  /** USD ceiling for one period. `0` = not configured — the overlay
+   *  shows a "set your plan cap" affordance instead of a number, and
+   *  utilization stays hidden until the user enters their own value. */
   defaultLimit: number;
   /** Order in the overlay (lower = higher in list). */
   rank: number;
@@ -32,6 +35,12 @@ export interface AgentQuotaSpec {
 /**
  * The set of agents we track quota for. Other agents (Gemini, Amp,
  * Aider, etc.) can be added here without code changes elsewhere.
+ *
+ * `defaultLimit` ships as 0 — Saarthi can't know which plan tier any
+ * given user is on, and baking specific dollar amounts into the
+ * defaults would mislead anyone on a different tier. The user sets
+ * their own cap once via the inline editor in the QuotaOverlay; the
+ * value persists to localStorage from then on.
  */
 export const TRACKED_AGENTS: AgentQuotaSpec[] = [
   {
@@ -40,7 +49,7 @@ export const TRACKED_AGENTS: AgentQuotaSpec[] = [
     iconGlyph: "✻",
     accent: "#d97757",
     period: "monthly",
-    defaultLimit: 600,
+    defaultLimit: 0,
     rank: 0,
   },
   {
@@ -49,7 +58,7 @@ export const TRACKED_AGENTS: AgentQuotaSpec[] = [
     iconGlyph: "◇",
     accent: "#10a37f",
     period: "weekly",
-    defaultLimit: 100,
+    defaultLimit: 0,
     rank: 1,
   },
   {
@@ -58,7 +67,7 @@ export const TRACKED_AGENTS: AgentQuotaSpec[] = [
     iconGlyph: "◆",
     accent: "#8c7bdb",
     period: "monthly",
-    defaultLimit: 40,
+    defaultLimit: 0,
     rank: 2,
   },
 ];

@@ -71,9 +71,12 @@ or uncomment the override in `src-tauri/.cargo/config.toml`.
 - **First launch** prompts for your name on the landing page. It's
   stored locally (per-machine) and only used in the greeting + the
   status-bar tagline. Never sent anywhere.
-- **Quota** starts at zero. Open the Quota overlay (`Ctrl+Q` or via the
-  command palette) to seed your current period's usage manually from
-  your vendor dashboards.
+- **Quota** ships fully unconfigured. Open the Quota overlay (via the
+  command palette) and click the `set` button on each agent card to
+  enter your plan cap (the dollar ceiling for the period). "Used"
+  accumulates automatically from each agent's own cost output as you
+  work; you can also overwrite it manually from your vendor dashboard
+  to bring it in line.
 - **MCP / Skills overlays** read your existing agent configs from
   `~/.claude`, `~/.cursor`, `~/.codex`. Saarthi never modifies these
   files — it only reads them to display what's installed.

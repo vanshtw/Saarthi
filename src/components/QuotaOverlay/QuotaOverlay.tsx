@@ -102,8 +102,13 @@ function QuotaCard({
 }) {
   const limit = usage?.limit ?? spec.defaultLimit;
   const used = usage?.cost ?? 0;
-  const remaining = Math.max(0, limit - used);
-  const pct = limit > 0 ? Math.min(100, (used / limit) * 100) : 0;
+  // `limit = 0` is the unconfigured state — user hasn't told us their
+  // plan cap yet. We still show `used` (real costs accumulate from
+  // parsed agent output), but suppress remaining + utilization until
+  // the user enters a cap.
+  const configured = limit > 0;
+  const remaining = configured ? Math.max(0, limit - used) : 0;
+  const pct = configured ? Math.min(100, (used / limit) * 100) : 0;
   const periodLabel = spec.period === "weekly" ? "Weekly limit" : "Monthly limit";
   const resetInfo = usage
     ? quota.formatResetDate(usage.resetsAt, usage.period)
@@ -140,20 +145,30 @@ function QuotaCard({
         />
         <Stat
           label="remaining"
-          value={`$${remaining.toFixed(2)}`}
+          value={configured ? `$${remaining.toFixed(2)}` : "—"}
         />
       </div>
 
-      <div className={styles.barRow}>
-        <span className={styles.barLabel}>utilization</span>
-        <span className={styles.barPct}>{pct.toFixed(1)}%</span>
-      </div>
-      <div className={styles.barTrack}>
-        <div
-          className={styles.barFill}
-          style={{ width: `${pct}%` }}
-        />
-      </div>
+      {configured ? (
+        <>
+          <div className={styles.barRow}>
+            <span className={styles.barLabel}>utilization</span>
+            <span className={styles.barPct}>{pct.toFixed(1)}%</span>
+          </div>
+          <div className={styles.barTrack}>
+            <div
+              className={styles.barFill}
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        </>
+      ) : (
+        <div className={styles.barRow}>
+          <span className={styles.barLabel}>
+            tap the limit above to set your plan cap
+          </span>
+        </div>
+      )}
 
       <footer className={styles.cardFoot}>
         <span className={styles.badge}>USD</span>
@@ -202,11 +217,11 @@ function EditableLimit({
   value: number;
 }) {
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(value.toFixed(2));
+  const [draft, setDraft] = useState(value > 0 ? value.toFixed(2) : "");
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setDraft(value.toFixed(2));
+    setDraft(value > 0 ? value.toFixed(2) : "");
   }, [value]);
 
   useEffect(() => {
@@ -221,7 +236,7 @@ function EditableLimit({
     if (Number.isFinite(parsed) && parsed > 0) {
       quota.setLimit(agent, parsed);
     } else {
-      setDraft(value.toFixed(2));
+      setDraft(value > 0 ? value.toFixed(2) : "");
     }
     setEditing(false);
   };
@@ -241,7 +256,7 @@ function EditableLimit({
               e.preventDefault();
               commit();
             } else if (e.key === "Escape") {
-              setDraft(value.toFixed(2));
+              setDraft(value > 0 ? value.toFixed(2) : "");
               setEditing(false);
             }
           }}
@@ -255,9 +270,9 @@ function EditableLimit({
       className={styles.limitBtn}
       onClick={() => setEditing(true)}
       type="button"
-      title="Click to edit limit"
+      title={value > 0 ? "Click to edit limit" : "Click to set your plan cap"}
     >
-      ${value.toFixed(2)}
+      {value > 0 ? `$${value.toFixed(2)}` : "set"}
     </button>
   );
 }
