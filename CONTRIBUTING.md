@@ -16,7 +16,7 @@ contribution loop is correspondingly light.
 ## Dev setup
 
 ```powershell
-git clone https://github.com/vanshtw/saarthi.git
+git clone https://github.com/vanshtw/Saarthi.git
 cd saarthi
 npm install
 npm run tauri:dev

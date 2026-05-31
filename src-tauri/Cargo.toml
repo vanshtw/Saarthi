@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Saarthi — steer every agent. AI command bridge for Windows."
 authors = ["Vansh Gupta <vanshg@gmail.com>"]
 license = "Apache-2.0"
-repository = "https://github.com/vanshtw/saarthi"
+repository = "https://github.com/vanshtw/Saarthi"
 edition = "2021"
 rust-version = "1.77"
 

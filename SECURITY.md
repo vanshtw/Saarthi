@@ -18,7 +18,7 @@ minor versions.
 
 Use GitHub's private vulnerability reporting:
 
-1. Go to the [repository's Security tab](https://github.com/vanshtw/saarthi/security).
+1. Go to the [repository's Security tab](https://github.com/vanshtw/Saarthi/security).
 2. Click **Report a vulnerability**.
 3. Describe the issue with enough detail to reproduce — affected
    version, OS + version, attack scenario, and impact.

@@ -5,13 +5,13 @@
   "description": "Saarthi — steer every agent. AI command bridge for Windows.",
   "license": "Apache-2.0",
   "author": "Vansh Gupta <vanshg@gmail.com>",
-  "homepage": "https://github.com/vanshtw/saarthi",
+  "homepage": "https://github.com/vanshtw/Saarthi",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vanshtw/saarthi.git"
+    "url": "https://github.com/vanshtw/Saarthi.git"
   },
   "bugs": {
-    "url": "https://github.com/vanshtw/saarthi/issues"
+    "url": "https://github.com/vanshtw/Saarthi/issues"
   },
   "type": "module",
   "scripts": {

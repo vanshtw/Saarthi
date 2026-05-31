@@ -50,7 +50,7 @@ Prebuilt installers are not yet published. Build from source:
 #   - Visual Studio Build Tools (Windows; for the MSVC toolchain)
 #   - WebView2 runtime (preinstalled on Windows 11)
 
-git clone https://github.com/vanshtw/saarthi.git
+git clone https://github.com/vanshtw/Saarthi.git
 cd saarthi
 npm install
 
